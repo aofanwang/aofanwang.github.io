@@ -4,7 +4,8 @@
 .hero .eyebrow{margin-top:28px}
 .hero .tagline{margin-top:0;margin-bottom:18px}
 .eyebrow{color:var(--text-accent);margin-bottom:12px}
-.status{display:inline-block;margin-top:20px;border:1px solid var(--border);border-radius:6px;padding:5px 10px;color:var(--text-muted)}
+.lessonLink{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:20px;padding:10px 16px;border:1px solid var(--primary);border-radius:4px;background:var(--primary);color:var(--text-inverse)}
+.lessonLink:hover{background:transparent;color:var(--text-accent)}
 .section{padding-top:36px;padding-bottom:36px;border-top:1px solid var(--border)}
 .section h2{max-width:var(--measure-body);margin-top:0}
 .section h3{margin-top:24px}

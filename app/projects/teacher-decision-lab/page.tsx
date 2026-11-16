@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import PortfolioProjectHeader from '../../../components/portfolio-project-header';
 import ContactFooter from '../../../components/contact-footer';
@@ -23,7 +23,7 @@ export default function TeacherDecisionLabPage() {
         <h1>Teacher Decision Lab</h1>
         <p className={`${styles.tagline} type-lead`}>Practice the decisions behind teaching.</p>
         <p>A scenario-based learning concept designed to help novice teachers practice classroom decision-making, consider different approaches, and reflect on their professional judgment.</p>
-        <span className={`${styles.status} type-meta`}>Concept in Development</span>
+        <a className={`${styles.lessonLink} type-action`} href="https://aofanwang.github.io/teacher-decision-lab/" target="_blank" rel="noopener noreferrer" aria-label="Explore the Lesson (opens in a new tab)">Explore the Lesson <ArrowUpRight size={18} aria-hidden="true" /></a>
       </header>
       <section className={styles.section} aria-labelledby="decision-problem">
         <CaseStudyReveal>
