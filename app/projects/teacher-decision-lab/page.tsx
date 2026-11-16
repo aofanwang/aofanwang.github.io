@@ -1,5 +1,4 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
 import PortfolioProjectHeader from '../../../components/portfolio-project-header';
 import ContactFooter from '../../../components/contact-footer';
 import TeacherDecisionFlow from '../../../components/teacher-decision-flow';
@@ -17,7 +16,8 @@ export default function TeacherDecisionLabPage() {
     <PortfolioProjectHeader />
     <main id="decision-lab-main" className={`portfolio-content wrap ${styles.page}`}>
       <header className={styles.hero}>
-        <Link className="project-back" href="/projects"><ArrowLeft size={18} aria-hidden="true" />Back to Projects</Link>
+        {/* eslint-disable-next-line next/no-html-link-for-pages */}
+        <a className="project-back" href="/projects"><ArrowLeft size={18} aria-hidden="true" />Back to Projects</a>
         <p className={`${styles.eyebrow} type-label`}>LEARNING EXPERIENCE DESIGN · ADULT LEARNING</p>
         <h1>Teacher Decision Lab</h1>
         <p className={`${styles.tagline} type-lead`}>Practice the decisions behind teaching.</p>

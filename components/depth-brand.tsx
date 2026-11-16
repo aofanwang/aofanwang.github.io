@@ -8,7 +8,7 @@ const text = 'Aofan Wang';
 const layers = Array.from({ length: 10 }, (_, index) => (10 - index) * 0.6);
 const tilt = 2.5;
 
-export default function DepthBrand() {
+export default function DepthBrand({ documentNavigation = false }: { documentNavigation?: boolean }) {
   const linkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -52,10 +52,11 @@ export default function DepthBrand() {
     };
   }, []);
 
-  return <Link ref={linkRef} href="/" className={`brand ${styles.link}`}>
+  const BrandLink = documentNavigation ? 'a' : Link;
+  return <BrandLink ref={linkRef} href="/" className={`brand ${styles.link}`}>
     <span className={styles.stage}>
       {layers.map(depth => <span key={depth} aria-hidden="true" className={styles.layer} style={{ transform: `translateZ(-${depth}px)` }}>{text}</span>)}
       <span className={styles.face}>{text}</span>
     </span>
-  </Link>;
+  </BrandLink>;
 }
