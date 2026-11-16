@@ -4,6 +4,7 @@ import PortfolioProjectHeader from '../../../components/portfolio-project-header
 import ContactFooter from '../../../components/contact-footer';
 import TeacherDecisionFlow from '../../../components/teacher-decision-flow';
 import CaseStudyReveal from '../../../components/case-study-reveal';
+import LearningModule from './learning-module';
 import styles from './teacher-decision-lab.module.css';
 
 export const metadata = {
@@ -40,6 +41,13 @@ export default function TeacherDecisionLabPage() {
         <p className={`${styles.flowNote} type-meta`}>Proposed learning design · Five connected stages</p>
         </CaseStudyReveal>
         <CaseStudyReveal><TeacherDecisionFlow /></CaseStudyReveal>
+      </section>
+      <section id="learning-module" className={styles.section} aria-labelledby="module-preview-title">
+        <CaseStudyReveal>
+          <h2 id="module-preview-title">Learning Module Preview</h2>
+          <LearningModule />
+          <p className={`${styles.moduleNote} type-meta`}>Web-based learning design prototype. Built in React, drawing on common eLearning patterns from Rise 360 and Storyline 360, not authored in Articulate 360. The classroom scenario is in development; learning outcomes have not been tested.</p>
+        </CaseStudyReveal>
       </section>
       <section className={styles.section} aria-labelledby="decision-philosophy">
         <CaseStudyReveal>

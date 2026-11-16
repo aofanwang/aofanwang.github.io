@@ -148,6 +148,11 @@ the game has not opted into this scope and its source is unchanged. Run
 
 ## Motion and Concept Artifacts
 
+Teacher Decision Lab's course preview uses the portfolio type roles inside a
+contained frame. Its course outline becomes a single-column layout on mobile.
+Stage navigation and visit progress are local to the preview and independent
+of the case study's existing flowchart.
+
 Homepage Selected Projects and My Design Philosophy use React Bits AnimatedContent
 for one-time 20px fade-up reveals over 0.7 seconds, with 80ms neighboring-card and
 principle offsets. Mobile movement is capped at 12px without extra delays. The
