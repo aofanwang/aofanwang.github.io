@@ -1,0 +1,196 @@
+.page {
+  max-width: 1216px;
+  padding-block: 24px var(--space-section);
+}
+.page > section {
+  border-top: 1px solid var(--border);
+  padding-block: var(--space-section);
+}
+.page > section:last-child { padding-bottom: 0 }
+.page h2 { max-width: 40ch; margin-top: 0; text-wrap: balance }
+.hero, .process, .gallery, .points, .revision {
+  display: grid;
+  gap: var(--space-heading);
+}
+.hero {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: center;
+  gap: 40px;
+  margin-block: 28px 32px;
+  padding: 48px 52px;
+  border-radius: 30px;
+  background: #f5ebcb;
+  color: #252525;
+}
+.titlePair { display: inline-block; max-width: 100% }
+.hero h1 { margin: 0 0 16px }
+.hero p { text-wrap: pretty }
+.page .hero .meta { color: inherit; margin-top: 16px }
+.hero .preview {
+  overflow: hidden;
+  border-radius: 10px;
+  border-color: #57390f26;
+  box-shadow: 0 8px 22px #57390f12;
+}
+.hero .preview:hover { border-color: var(--primary) }
+@media (max-width: 1150px) {
+  .hero { padding: 40px 36px; gap: 28px; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr) }
+}
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding: 32px; gap: 28px }
+}
+@media (max-width: 600px) {
+  .hero { padding: 26px 18px; margin-block: 20px 24px; border-radius: 20px; gap: 24px }
+  .hero .label, .hero .meta { text-wrap: balance }
+  .hero .preview span { inset: auto auto 4px 50%; transform: translateX(-50%); padding: 4px }
+}
+.page .label {
+  color: var(--text-accent);
+  margin-bottom: var(--space-subheading);
+  text-transform: uppercase;
+}
+.page .meta { color: var(--text-muted); margin-top: var(--space-paragraph) }
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-top: var(--space-heading);
+  padding: 10px 20px;
+  background: var(--primary);
+  color: var(--text-inverse);
+  border: 1px solid var(--primary);
+  border-radius: 4px;
+}
+.action:hover { color: var(--text-accent); background: transparent }
+.page a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px }
+.preview {
+  display: block;
+  position: relative;
+  border: 1px solid var(--border);
+  cursor: zoom-in;
+}
+.preview:hover { border-color: var(--primary) }
+.preview img { display: block; width: 100%; height: auto }
+.preview span {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 6px;
+  color: var(--text-accent);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+}
+main.page p.premise strong { font-weight: var(--weight-semibold) }
+main.page p.premise + p { margin-top: 8px }
+.premise { text-wrap: balance }
+
+/* Match the stacked metadata and column spacing in Truck Mission's project info. */
+.needsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin-block: 28px;
+}
+.needsGrid :global(.type-label) {
+  display: block;
+  color: var(--text-muted);
+  margin: 0 0 8px;
+}
+main.page .needsGrid :global(.type-body), .needsGrid p { margin: 0 }
+@media (max-width: 760px) {
+  .needsGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-block: 24px;
+  }
+}
+.points {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-top: 32px;
+  gap: 32px;
+}
+.points > div { border-top: 1px solid var(--border); padding-top: 18px }
+.points p { color: var(--text-muted) }
+.process { grid-template-columns: 2fr 3fr; gap: 6% }
+.steps { list-style: none; padding: 0; margin: 0 }
+.steps li {
+  position: relative;
+  display: flex;
+  gap: 18px;
+  align-items: baseline;
+  background: var(--background);
+  border: 1px solid var(--border);
+  padding: 14px var(--space-heading);
+}
+.steps li > span { color: var(--text-accent); font-variant-numeric: tabular-nums }
+main.page .process .steps h3 { margin: 0 0 4px }
+.steps li:not(:last-child) { margin-bottom: 26px }
+.steps li:not(:last-child)::before, .steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  color: var(--text-accent);
+}
+.steps li:not(:last-child)::before {
+  top: 100%;
+  height: 23px;
+  border-left: 1px solid;
+}
+.steps li:not(:last-child)::after {
+  top: calc(100% + 15px);
+  width: 7px;
+  height: 7px;
+  transform: translateX(-45%) rotate(45deg);
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+.gallery { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 36px }
+.gallery figure { margin: 0 }
+.gallery figcaption { margin-top: 18px; color: var(--text-muted) }
+main.page .gallery figure h3 { color: var(--text-body); margin: 0 0 6px }
+.gallery figcaption a { display: block; width: fit-content; margin-top: 8px; text-decoration: underline; text-underline-offset: 3px; color: var(--text-accent) }
+.alignment {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 32px;
+  font-size: var(--type-nav);
+  line-height: var(--leading-compact);
+  text-align: left;
+}
+.alignment :is(th,td) { padding: 14px 18px; vertical-align: top; border-bottom: 1px solid var(--border) }
+.alignment th { font-weight: var(--weight-semibold) }
+.alignment thead { background: var(--muted) }
+@media (min-width: 761px) {
+  .alignment th:first-child { width: 22% }
+  .alignment td:first-of-type { width: 32% }
+}
+.alignment td span { display: none }
+.primary { background: #f5e9df }
+.primary th { color: var(--text-accent); border-left: 3px solid var(--primary) }
+.revision {
+  grid-template-columns: 1fr 1.45fr 1.65fr;
+  padding-block: var(--space-paragraph);
+  border-top: 1px solid var(--border);
+}
+main.page .revision h3, main.page .revision p, main.page .revision p + p { margin: 0 }
+.revision p { display: flex; gap: 12px; align-items: baseline }
+.revision p:first-of-type { color: var(--text-muted) }
+.revision p:last-child span { color: var(--text-accent) }
+@media (max-width: 940px) {
+  .process { grid-template-columns: 1fr; gap: 32px }
+  .points, .revision { grid-template-columns: 1fr; gap: 16px }
+  .points > div { padding-top: 14px }
+  .page .points h3 { margin-bottom: 6px }
+  .revision { gap: 8px }
+}
+@media (max-width: 760px) {
+  .gallery { grid-template-columns: 1fr }
+  .alignment, .alignment tbody, .alignment tr, .alignment :is(td,th) { display: block }
+  .alignment thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .alignment tr { border-top: 1px solid var(--border); padding: 18px 12px }
+  .alignment tbody tr :is(th,td) { width: 100%; padding: 0; border: 0 }
+  .alignment tbody th { font-size: var(--type-body) }
+  .alignment td span { display: block; color: var(--text-muted); font-size: var(--type-meta); margin-top: 12px }
+  .steps li { padding: 14px; gap: 12px }
+}
